@@ -149,3 +149,46 @@ class MathsQuiz:
         self.feedbackLabel = tk.Label(self.frame, text="", font=("Arial", 11))
         self.feedbackLabel.pack()
 
+    def submitAnswer(self):
+        text = self.answerEntry.get().strip()
+        try:
+            userAnswer = int(text)
+        except ValueError:
+            self.feedbackLabel.config(text="Please type a whole number.", fg="orange")
+            return
+
+        if self.isCorrect(userAnswer):
+            # short pause so the player can read the message, then move on
+            self.root.after(900, self.nextStep)
+        else:
+            if self.attempt == 1:
+                self.attempt = 2
+                self.answerEntry.delete(0, tk.END)
+            else:
+                self.root.after(1500, self.nextStep)
+
+    def isCorrect(self, userAnswer):
+        #Check the answer, update the score, show a message.
+        #Returns True if the answer was right.
+        if userAnswer == self.correctAnswer:
+            if self.attempt == 1:
+                self.score += POINTS_FIRST_TRY
+                self.feedbackLabel.config(text="Correct! +10 points", fg="green")
+            else:
+                self.score += POINTS_SECOND_TRY
+                self.feedbackLabel.config(text="Correct on 2nd try! +5 points", fg="green")
+            return True
+
+        if self.attempt == 1:
+            self.feedbackLabel.config(text="Not quite - have one more go!", fg="red")
+        else:
+            self.feedbackLabel.config(
+                text="Wrong. The answer was " + str(self.correctAnswer), fg="red")
+        return False
+
+    def nextStep(self):
+        if self.questionNumber < QUESTIONS_PER_QUIZ:
+            self.displayProblem()
+        else:
+            self.displayResults()
+
