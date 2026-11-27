@@ -65,3 +65,51 @@ def randomInt():
     else:
         return random.randint(1000,9999)
 print("Random number:", randomInt()) 
+
+# The GUI
+
+class MathsQuiz:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Maths Quiz")
+        self.root.geometry("420x330")
+
+        # quiz state
+        self.level = 1
+        self.score = 0
+        self.questionNumber = 0
+        self.attempt = 1
+        self.num1 = 0
+        self.num2 = 0
+        self.operation = "+"
+        self.correctAnswer = 0
+
+        # one frame that we empty and refill for each "screen"
+        self.frame = tk.Frame(self.root, padx=20, pady=20)
+        self.frame.pack(fill="both", expand=True)
+
+        self.displayMenu()
+
+    def clearFrame(self):
+        for widget in self.frame.winfo_children():
+            widget.destroy()
+
+    # screen 1: difficulty menu 
+    def displayMenu(self):
+        self.clearFrame()
+        tk.Label(self.frame, text="DIFFICULTY LEVEL",
+                 font=("Arial", 16, "bold")).pack(pady=10)
+        tk.Label(self.frame, text="Pick a level to start the quiz:").pack(pady=5)
+
+        tk.Button(self.frame, text="1. Easy", width=20,
+                  command=lambda: self.startQuiz(1)).pack(pady=4)
+        tk.Button(self.frame, text="2. Moderate", width=20,
+                  command=lambda: self.startQuiz(2)).pack(pady=4)
+        tk.Button(self.frame, text="3. Advanced", width=20,
+                  command=lambda: self.startQuiz(3)).pack(pady=4)
+
+    def startQuiz(self, level):
+        self.level = level
+        self.score = 0
+        self.questionNumber = 0
+        self.displayProblem()
