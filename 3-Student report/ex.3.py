@@ -92,6 +92,89 @@ def formatStudent(student):
     return text
 
 
+# these two are used when sorting the list
+def getName(student):
+    return student["name"].lower()
+
+
+def getCode(student):
+    return student["code"]
+
+
+class StudentManager:
+    def __init__(self, root, path, students):
+        self.root = root
+        self.path = path
+        self.students = students
+
+        self.root.title("Student Manager")
+        self.root.minsize(800, 520)
+
+        # left side: the menu buttons
+        menuFrame = tk.Frame(root, padx=10, pady=10)
+        menuFrame.pack(side="left", fill="y")
+        tk.Label(menuFrame, text="MENU", font=("Arial", 14, "bold")).pack(pady=5)
+
+        menuItems = [
+            ("1. View all student records", self.viewAll),
+            ("2. View individual record", self.viewOne),
+            ("3. Highest total score", self.showHighest),
+            ("4. Lowest total score", self.showLowest),
+            ("5. Sort student records", self.sortRecords),
+            ("6. Add a student record", self.addStudent),
+            ("7. Delete a student record", self.deleteStudent),
+            ("8. Update a student record", self.updateStudent),
+            ("Quit", self.root.destroy),
+        ]
+        for label, action in menuItems:
+            tk.Button(menuFrame, text=label, width=26, command=action).pack(pady=3)
+
+        # right side: where the results are shown
+        outputFrame = tk.Frame(root, padx=5, pady=10)
+        outputFrame.pack(side="right", fill="both", expand=True)
+        scrollbar = tk.Scrollbar(outputFrame)
+        scrollbar.pack(side="right", fill="y")
+        self.output = tk.Text(outputFrame, font=("Courier", 10), width=55, height=24,
+                              yscrollcommand=scrollbar.set, state="disabled")
+        self.output.pack(side="left", fill="both", expand=True)
+        scrollbar.config(command=self.output.yview)
+
+        self.showText("Welcome! " + str(len(self.students)) + " students loaded.\n"
+                      "Choose an option from the menu.")
+
+    def showText(self, text):
+        """Replace whatever is in the output box with new text."""
+        self.output.config(state="normal")
+        self.output.delete("1.0", tk.END)
+        self.output.insert(tk.END, text)
+        self.output.config(state="disabled")
+
+    def save(self):
+        saveStudents(self.path, self.students)
+
+    def findStudent(self, searchText):
+        """Return a list of students whose number matches or whose name contains the text."""
+        searchText = searchText.strip().lower()
+        found = []
+        for s in self.students:
+            if searchText == str(s["code"]) or searchText in s["name"].lower():
+                found.append(s)
+        return found
+
+    def pickOneStudent(self, prompt):
+        """Ask for a name or number and return one matching student (or None)."""
+        answer = simpledialog.askstring("Find student", prompt, parent=self.root)
+        if answer is None or answer.strip() == "":
+            return None
+        matches = self.findStudent(answer)
+        if len(matches) == 0:
+            messagebox.showinfo("Not found", "No student matches that.", parent=self.root)
+            return None
+        if len(matches) > 1:
+            messagebox.showinfo("Too many", "More than one match. Try the student number.",
+                                parent=self.root)
+            return None
+        return matches[0]
 
         if len(studentList) > 0:
             average = totalPercent / len(studentList)
