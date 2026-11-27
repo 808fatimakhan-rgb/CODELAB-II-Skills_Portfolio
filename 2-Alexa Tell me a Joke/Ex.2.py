@@ -101,3 +101,18 @@ class JokeApp:
                                      font=(FONT, 11), bg=BACKGROUND)
         self.counterLabel.pack(pady=(5, 15))
 
+    def tellJoke(self):
+        # pick a joke, but not the same one twice in a row
+        newJoke = random.choice(self.jokes)
+        while newJoke == self.currentJoke and len(self.jokes) > 1:
+            newJoke = random.choice(self.jokes)
+        self.currentJoke = newJoke
+
+        self.jokesTold += 1
+        self.counterLabel.config(text="Jokes told: " + str(self.jokesTold))
+
+        self.faceLabel.config(text=":/")
+        self.setupLabel.config(text=self.currentJoke[0])
+        self.punchlineLabel.config(text="")          # hide the old punchline
+        self.punchlineButton.config(state="normal")
+        self.nextButton.config(state="normal")
