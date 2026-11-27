@@ -192,3 +192,29 @@ class MathsQuiz:
         else:
             self.displayResults()
 
+    # screen 3: results 
+    def displayResults(self):
+        self.clearFrame()
+        tk.Label(self.frame, text="QUIZ FINISHED", font=("Arial", 16, "bold")).pack(pady=10)
+        tk.Label(self.frame, text="Your score: " + str(self.score) + " / 100",
+                 font=("Arial", 14)).pack(pady=5)
+        tk.Label(self.frame, text="Rank: " + getRank(self.score),
+                 font=("Arial", 20, "bold")).pack(pady=5)
+
+        tk.Button(self.frame, text="Play again", width=14,
+                  command=self.askPlayAgain).pack(pady=10)
+        tk.Button(self.frame, text="Quit", width=14,
+                  command=self.root.destroy).pack()
+
+    def askPlayAgain(self):
+        if messagebox.askyesno("Play again?", "Would you like to play again?"):
+            self.displayMenu()
+        else:
+            self.root.destroy()
+
+
+if __name__ == "__main__":
+    window = tk.Tk()
+    MathsQuiz(window)
+    window.mainloop()
+
