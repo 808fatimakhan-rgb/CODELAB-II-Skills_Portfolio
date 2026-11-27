@@ -126,3 +126,20 @@ class JokeApp:
         messagebox.showinfo("Bye bye!", "Thanks for giggling with me!")
         self.root.destroy()
 
+
+if __name__ == "__main__":
+    window = tk.Tk()
+    jokePath = findFile(JOKE_FILE)
+    try:
+        jokeList = loadJokes(jokePath)
+    except FileNotFoundError:
+        messagebox.showerror("File missing", "Could not find " + JOKE_FILE)
+        window.destroy()
+        raise SystemExit
+    if len(jokeList) == 0:
+        messagebox.showerror("No jokes", "The joke file has no usable lines.")
+        window.destroy()
+        raise SystemExit
+
+    JokeApp(window, jokeList)
+    window.mainloop()
