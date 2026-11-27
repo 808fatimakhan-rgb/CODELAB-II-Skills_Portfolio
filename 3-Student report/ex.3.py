@@ -43,3 +43,57 @@ def loadStudents(path):
             pass                            # marks were not numbers, skip it
     return students
 
+
+def saveStudents(path, students):
+    """Write every student back to the file, with the count on the first line."""
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(str(len(students)) + "\n")
+        for s in students:
+            marks = s["coursework"]
+            line = (str(s["code"]) + "," + s["name"] + "," + str(marks[0]) + ","
+                    + str(marks[1]) + "," + str(marks[2]) + "," + str(s["exam"]))
+            file.write(line + "\n")
+
+
+def courseworkTotal(student):
+    return sum(student["coursework"])
+
+
+def totalScore(student):
+    return courseworkTotal(student) + student["exam"]
+
+
+def percentage(student):
+    return totalScore(student) / TOTAL_MARKS * 100
+
+
+def getGrade(percent):
+    if percent >= 70:
+        return "A"
+    elif percent >= 60:
+        return "B"
+    elif percent >= 50:
+        return "C"
+    elif percent >= 40:
+        return "D"
+    return "F"
+
+
+def formatStudent(student):
+    """Return the text used whenever a student record is shown."""
+    percent = percentage(student)
+    text = "Name:             " + student["name"] + "\n"
+    text += "Student number:   " + str(student["code"]) + "\n"
+    text += "Coursework total: " + str(courseworkTotal(student)) + " / 60\n"
+    text += "Exam mark:        " + str(student["exam"]) + " / 100\n"
+    text += "Overall:          " + format(percent, ".1f") + "%\n"
+    text += "Grade:            " + getGrade(percent) + "\n"
+    text += "-" * 40 + "\n"
+    return text
+
+
+
+        if len(studentList) > 0:
+            average = totalPercent / len(studentList)
+            text += "\nNumber of students: " + str(len(studentList)) + "\n"
+            text += "Average percentage: " + format(average, ".1f") + "%\n"
