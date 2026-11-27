@@ -11,18 +11,9 @@ QUESTIONS_PER_QUIZ = 10
 POINTS_FIRST_TRY = 10
 POINTS_SECOND_TRY = 5
 
-def pickLevel(level):
-    global difficulty 
-    difficulty = level
-    print("Level chosen:", difficulty)
 
 # Plain functions 
 
-def displayMenu():
-    tk.Label(window, text="DIFFICULTY LEVEL").pack(pady=10)
-    tk.Button(window, text="1. Easy", command=lambda: pickLevel(1)).pack(pady=5)
-    tk.Button(window, text="2. Moderate", command=lambda: pickLevel(1)).pack(pady=5)
-    tk.Button(window, text="3. Advanced", command=lambda: pickLevel(1)).pack(pady=5)
 def randomInt(level):
     #Return a random whole number whose size depends on the difficulty
     # 1 = Easy (1 digit), 2 = Moderate (2 digits), 3 = Advanced (4 digits)
@@ -56,15 +47,6 @@ def getRank(score):
         return "D"
     return "F"
 
-def randomInt():
-    #returns an int: a number for the difficulty level chosen
-    if difficulty == 1:
-        return random.randint(1, 9)   #randint(min, max) includes both ends
-    elif difficulty == 2:
-        return random.randit(10, 99)
-    else:
-        return random.randint(1000,9999)
-print("Random number:", randomInt()) 
 
 # The GUI
 
