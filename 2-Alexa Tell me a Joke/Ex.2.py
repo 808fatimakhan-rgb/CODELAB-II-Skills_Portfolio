@@ -116,3 +116,13 @@ class JokeApp:
         self.punchlineLabel.config(text="")          # hide the old punchline
         self.punchlineButton.config(state="normal")
         self.nextButton.config(state="normal")
+
+    def showPunchline(self):
+        # show the second half of the current joke
+        self.punchlineLabel.config(text=self.currentJoke[1])
+        self.faceLabel.config(text=":D")
+
+    def quitApp(self):
+        messagebox.showinfo("Bye bye!", "Thanks for giggling with me!")
+        self.root.destroy()
+
