@@ -113,3 +113,39 @@ class MathsQuiz:
         self.score = 0
         self.questionNumber = 0
         self.displayProblem()
+
+    # screen 2: a question 
+    def displayProblem(self):
+        """Make a new question, show it, and wait for an answer."""
+        self.questionNumber += 1
+        self.attempt = 1
+
+        self.num1 = randomInt(self.level)
+        self.num2 = randomInt(self.level)
+        self.operation = decideOperation()
+        if self.operation == "+":
+            self.correctAnswer = self.num1 + self.num2
+        else:
+            self.correctAnswer = self.num1 - self.num2
+
+        self.clearFrame()
+        tk.Label(self.frame,
+                 text="Question " + str(self.questionNumber) + " of " + str(QUESTIONS_PER_QUIZ),
+                 font=("Arial", 12)).pack()
+        tk.Label(self.frame, text="Score: " + str(self.score)).pack(pady=2)
+
+        questionText = str(self.num1) + " " + self.operation + " " + str(self.num2) + " ="
+        tk.Label(self.frame, text=questionText,
+                 font=("Arial", 24, "bold")).pack(pady=15)
+
+        self.answerEntry = tk.Entry(self.frame, font=("Arial", 16), width=10, justify="center")
+        self.answerEntry.pack()
+        self.answerEntry.focus()
+        self.answerEntry.bind("<Return>", lambda event: self.submitAnswer())
+
+        tk.Button(self.frame, text="Submit", width=12,
+                  command=self.submitAnswer).pack(pady=10)
+
+        self.feedbackLabel = tk.Label(self.frame, text="", font=("Arial", 11))
+        self.feedbackLabel.pack()
+
