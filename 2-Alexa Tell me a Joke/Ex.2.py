@@ -40,3 +40,64 @@ def loadJokes(path):
             jokes.append((setup, punchline))
     return jokes
 
+
+class JokeApp:
+    def __init__(self, root, jokes):
+        self.root = root
+        self.jokes = jokes
+        self.currentJoke = None
+        self.jokesTold = 0
+
+        self.root.title("Alexa tell me a Joke")
+        self.root.config(bg=BACKGROUND)
+        # no fixed size: the window grows to fit everything inside it
+        self.root.minsize(620, 560)
+
+        # title
+        tk.Label(root, text="THE GIGGLE MACHINE!!", font=(FONT, 22, "bold"),
+                 bg=BACKGROUND, fg="#D00000").pack(pady=(15, 5))
+
+        # little face that changes with the joke
+        self.faceLabel = tk.Label(root, text=":)", font=(FONT, 40, "bold"),
+                                  bg=BACKGROUND)
+        self.faceLabel.pack()
+
+        # box for the setup
+        self.setupLabel = tk.Label(root, text="Press the button for a joke!",
+                                   font=(FONT, 15, "bold"), wraplength=540,
+                                   bg=SETUP_BOX, height=4, relief="ridge", bd=5)
+        self.setupLabel.pack(fill="x", padx=25, pady=8)
+
+        # box for the punchline
+        self.punchlineLabel = tk.Label(root, text="", font=(FONT, 15, "italic"),
+                                       wraplength=540, bg=PUNCH_BOX, height=4,
+                                       relief="ridge", bd=5)
+        self.punchlineLabel.pack(fill="x", padx=25, pady=8)
+
+        # buttons
+        buttonFrame = tk.Frame(root, bg=BACKGROUND)
+        buttonFrame.pack(pady=8)
+
+        self.tellButton = tk.Button(buttonFrame, text="Alexa tell me a Joke",
+                                    font=(FONT, 12, "bold"), bg="#80ED99", width=20,
+                                    command=self.tellJoke)
+        self.tellButton.grid(row=0, column=0, padx=6, pady=6)
+
+        self.punchlineButton = tk.Button(buttonFrame, text="Show Punchline",
+                                         font=(FONT, 12, "bold"), bg="#FFB703", width=20,
+                                         command=self.showPunchline, state="disabled")
+        self.punchlineButton.grid(row=0, column=1, padx=6, pady=6)
+
+        self.nextButton = tk.Button(buttonFrame, text="Next Joke",
+                                    font=(FONT, 12, "bold"), bg="#A2D2FF", width=20,
+                                    command=self.tellJoke, state="disabled")
+        self.nextButton.grid(row=1, column=0, padx=6, pady=6)
+
+        tk.Button(buttonFrame, text="Quit", font=(FONT, 12, "bold"), bg="#FF6B6B",
+                  width=20, command=self.quitApp).grid(row=1, column=1, padx=6, pady=6)
+
+        # joke counter at the bottom
+        self.counterLabel = tk.Label(root, text="Jokes told: 0",
+                                     font=(FONT, 11), bg=BACKGROUND)
+        self.counterLabel.pack(pady=(5, 15))
+
