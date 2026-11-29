@@ -305,3 +305,41 @@ class StudentManager:
             self.save()
             self.showText("Deleted " + student["name"] + ".")
 
+    # ---- menu 8: update ----
+    def updateStudent(self):
+        student = self.pickOneStudent("Enter the name or number of the student to update:")
+        if student is None:
+            return
+
+        choice = simpledialog.askinteger(
+            "Update", "What do you want to change?\n1 = Name\n2 = Coursework 1\n"
+            "3 = Coursework 2\n4 = Coursework 3\n5 = Exam mark",
+            minvalue=1, maxvalue=5, parent=self.root)
+        if choice is None:
+            return
+
+        if choice == 1:
+            newName = simpledialog.askstring("Update", "New name:", parent=self.root)
+            if newName is None:
+                return
+            if newName.strip() == "" or "," in newName:
+                messagebox.showerror("Error", "Please enter a name (no commas).",
+                                     parent=self.root)
+                return
+            student["name"] = newName.strip()
+        elif choice == 5:
+            newExam = simpledialog.askinteger("Update", "New exam mark (0-100):",
+                                              minvalue=0, maxvalue=100, parent=self.root)
+            if newExam is None:
+                return
+            student["exam"] = newExam
+        else:
+            newMark = simpledialog.askinteger("Update", "New coursework mark (0-20):",
+                                              minvalue=0, maxvalue=20, parent=self.root)
+            if newMark is None:
+                return
+            student["coursework"][choice - 2] = newMark
+
+        self.save()
+        self.showText("Student updated:\n\n" + formatStudent(student))
+
