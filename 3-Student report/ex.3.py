@@ -177,6 +177,14 @@ class StudentManager:
         return matches[0]
 
     # ---- menu 1: view all ----
+    def displayList(self, studentList):
+        """Show every student in the list, then the class summary."""
+        text = ""
+        totalPercent = 0
+        for s in studentList:
+            text += formatStudent(s)
+            totalPercent += percentage(s)
+
         if len(studentList) > 0:
             average = totalPercent / len(studentList)
             text += "\nNumber of students: " + str(len(studentList)) + "\n"
@@ -187,6 +195,21 @@ class StudentManager:
 
     def viewAll(self):
         self.displayList(self.students)
+
+    # ---- menu 2: view one ----
+    def viewOne(self):
+        answer = simpledialog.askstring("View student", "Enter a student name or number:",
+                                        parent=self.root)
+        if answer is None or answer.strip() == "":
+            return
+        matches = self.findStudent(answer)
+        if len(matches) == 0:
+            self.showText("No student found for '" + answer + "'.")
+        else:
+            text = ""
+            for s in matches:
+                text += formatStudent(s)
+            self.showText(text)
 
     # ---- menu 3 and 4: highest and lowest ----
     def showHighest(self):
