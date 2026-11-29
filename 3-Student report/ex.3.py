@@ -176,7 +176,15 @@ class StudentManager:
             return None
         return matches[0]
 
+    # ---- menu 1: view all ----
         if len(studentList) > 0:
             average = totalPercent / len(studentList)
             text += "\nNumber of students: " + str(len(studentList)) + "\n"
             text += "Average percentage: " + format(average, ".1f") + "%\n"
+        else:
+            text = "There are no student records."
+        self.showText(text)
+
+    def viewAll(self):
+        self.displayList(self.students)
+
