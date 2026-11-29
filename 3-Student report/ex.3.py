@@ -255,3 +255,42 @@ class StudentManager:
         if direction == 2:
             sortedList.reverse()
         self.displayList(sortedList)
+    # ---- menu 6: add ----
+    def addStudent(self):
+        code = simpledialog.askinteger("Add student", "Student number (1000-9999):",
+                                       minvalue=1000, maxvalue=9999, parent=self.root)
+        if code is None:
+            return
+        for s in self.students:
+            if s["code"] == code:
+                messagebox.showerror("Error", "That student number already exists.",
+                                     parent=self.root)
+                return
+
+        name = simpledialog.askstring("Add student", "Student name:", parent=self.root)
+        if name is None:
+            return
+        if name.strip() == "" or "," in name:
+            messagebox.showerror("Error", "Please enter a name (no commas).",
+                                 parent=self.root)
+            return
+
+        marks = []
+        for i in range(1, 4):
+            mark = simpledialog.askinteger("Add student",
+                                           "Coursework mark " + str(i) + " (0-20):",
+                                           minvalue=0, maxvalue=20, parent=self.root)
+            if mark is None:
+                return
+            marks.append(mark)
+
+        exam = simpledialog.askinteger("Add student", "Exam mark (0-100):",
+                                       minvalue=0, maxvalue=100, parent=self.root)
+        if exam is None:
+            return
+
+        newStudent = {"code": code, "name": name.strip(), "coursework": marks, "exam": exam}
+        self.students.append(newStudent)
+        self.save()
+        self.showText("Student added:\n\n" + formatStudent(newStudent))
+
