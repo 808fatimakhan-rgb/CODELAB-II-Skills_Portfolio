@@ -221,3 +221,37 @@ class StudentManager:
             if totalScore(s) > totalScore(best):
                 best = s
         self.showText("Highest total score:\n\n" + formatStudent(best))
+
+    def showLowest(self):
+        if len(self.students) == 0:
+            self.showText("There are no student records.")
+            return
+        worst = self.students[0]
+        for s in self.students:
+            if totalScore(s) < totalScore(worst):
+                worst = s
+        self.showText("Lowest total score:\n\n" + formatStudent(worst))
+
+    # ---- menu 5: sort ----
+    def sortRecords(self):
+        choice = simpledialog.askinteger(
+            "Sort", "Sort by:\n1 = Name\n2 = Student number\n3 = Overall percentage",
+            minvalue=1, maxvalue=3, parent=self.root)
+        if choice is None:
+            return
+        direction = simpledialog.askinteger(
+            "Sort", "Order:\n1 = Ascending\n2 = Descending",
+            minvalue=1, maxvalue=2, parent=self.root)
+        if direction is None:
+            return
+
+        if choice == 1:
+            sortedList = sorted(self.students, key=getName)
+        elif choice == 2:
+            sortedList = sorted(self.students, key=getCode)
+        else:
+            sortedList = sorted(self.students, key=percentage)
+
+        if direction == 2:
+            sortedList.reverse()
+        self.displayList(sortedList)
