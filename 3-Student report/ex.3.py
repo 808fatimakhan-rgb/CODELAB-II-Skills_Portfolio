@@ -294,3 +294,14 @@ class StudentManager:
         self.save()
         self.showText("Student added:\n\n" + formatStudent(newStudent))
 
+    # ---- menu 7: delete ----
+    def deleteStudent(self):
+        student = self.pickOneStudent("Enter the name or number of the student to delete:")
+        if student is None:
+            return
+        if messagebox.askyesno("Confirm", "Delete " + student["name"] + "?",
+                               parent=self.root):
+            self.students.remove(student)
+            self.save()
+            self.showText("Deleted " + student["name"] + ".")
+
