@@ -188,3 +188,13 @@ class StudentManager:
     def viewAll(self):
         self.displayList(self.students)
 
+    # ---- menu 3 and 4: highest and lowest ----
+    def showHighest(self):
+        if len(self.students) == 0:
+            self.showText("There are no student records.")
+            return
+        best = self.students[0]
+        for s in self.students:
+            if totalScore(s) > totalScore(best):
+                best = s
+        self.showText("Highest total score:\n\n" + formatStudent(best))
