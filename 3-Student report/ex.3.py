@@ -255,6 +255,7 @@ class StudentManager:
         if direction == 2:
             sortedList.reverse()
         self.displayList(sortedList)
+
     # ---- menu 6: add ----
     def addStudent(self):
         code = simpledialog.askinteger("Add student", "Student number (1000-9999):",
@@ -343,3 +344,16 @@ class StudentManager:
         self.save()
         self.showText("Student updated:\n\n" + formatStudent(student))
 
+
+if __name__ == "__main__":
+    window = tk.Tk()
+    marksPath = findFile(MARKS_FILE)
+    try:
+        studentList = loadStudents(marksPath)
+    except FileNotFoundError:
+        messagebox.showerror("File missing", "Could not find " + MARKS_FILE, parent=window)
+        window.destroy()
+        raise SystemExit
+
+    StudentManager(window, marksPath, studentList)
+    window.mainloop()
